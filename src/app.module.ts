@@ -10,6 +10,8 @@ import { PinoLoggerModule } from './config/logger/logger.module';
 import { AppThrottlerModule } from './config/throttler/throttler.module';
 import { AllExceptionsFilter } from './core/filters/all-exceptions.filter';
 import { CorrelationIdMiddleware } from './core/middlewares/correctlation-id.middleware';
+import { UserModule } from './app/user/user.module';
+import { AuthModule } from './app/auth/auth.module';
 
 const envFile =
   process.env.NODE_ENV === 'production'
@@ -30,6 +32,8 @@ const envFile =
     TypeOrmModule.forRootAsync({
       useClass: TypeOrmConfigService,
     }),
+    UserModule,
+    AuthModule,
   ],
   providers: [
     {
