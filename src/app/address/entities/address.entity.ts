@@ -1,16 +1,16 @@
 import { User } from 'src/app/user/entities/user.entity';
 import { BaseUuidEntity } from 'src/config/database/base-uuid.entity';
 import {
-    Column,
-    DeleteDateColumn,
-    Entity,
-    Index,
-    JoinColumn,
-    ManyToOne,
+  Column,
+  DeleteDateColumn,
+  Entity,
+  Index,
+  JoinColumn,
+  ManyToOne,
 } from 'typeorm';
 
 @Entity()
-@Index('user_default_address', ['userId'], {
+@Index('user_default_address', ['user_id'], {
   unique: true,
   where: '"is_default" = true AND "deleted_at" IS NULL',
 })
