@@ -12,6 +12,7 @@ import { AllExceptionsFilter } from './core/filters/all-exceptions.filter';
 import { CorrelationIdMiddleware } from './core/middlewares/correctlation-id.middleware';
 import { UserModule } from './app/user/user.module';
 import { AuthModule } from './app/auth/auth.module';
+import { AddressModule } from './app/address/address.module';
 
 const envFile =
   process.env.NODE_ENV === 'production'
@@ -34,6 +35,7 @@ const envFile =
     }),
     UserModule,
     AuthModule,
+    AddressModule,
   ],
   providers: [
     {
