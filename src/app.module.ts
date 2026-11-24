@@ -13,6 +13,9 @@ import { CorrelationIdMiddleware } from './core/middlewares/correctlation-id.mid
 import { UserModule } from './app/user/user.module';
 import { AuthModule } from './app/auth/auth.module';
 import { AddressModule } from './app/address/address.module';
+import { CategoryModule } from './app/category/category.module';
+import { ProductModule } from './app/product/product.module';
+import { ProductImageModule } from './app/product-image/product-image.module';
 
 const envFile =
   process.env.NODE_ENV === 'production'
@@ -36,6 +39,9 @@ const envFile =
     UserModule,
     AuthModule,
     AddressModule,
+    CategoryModule,
+    ProductModule,
+    ProductImageModule,
   ],
   providers: [
     {

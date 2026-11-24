@@ -1,0 +1,47 @@
+import { BaseUuidEntity } from 'src/config/database/base-uuid.entity';
+import {
+  Column,
+  DeleteDateColumn,
+  Entity,
+  Index,
+  JoinColumn,
+  ManyToOne,
+  OneToMany,
+} from 'typeorm';
+
+@Entity('categories')
+export class Category extends BaseUuidEntity {
+  @Column({ type: 'text', nullable: true })
+  description: string | null;
+
+  @Column({ type: 'text', nullable: true })
+  imageKey: string | null;
+
+  @Column({ type: 'varchar', length: 100, unique: true })
+  slug: string;
+
+  @Index()
+  @Column({ type: 'uuid', nullable: true })
+  parentId: string | null;
+
+  @Column({ default: true })
+  isActive: boolean;
+
+  @Column({ type: 'int', default: 0 })
+  displayOrder: number;
+
+  @DeleteDateColumn({ type: 'timestamptz', nullable: true })
+  deletedAt: Date | null;
+
+  // Relations
+  @ManyToOne(() => Category, (category) => category.children, {
+    nullable: true,
+  })
+  @JoinColumn({ name: 'parentId' })
+  parent: Category | null;
+
+  @OneToMany(() => Category, (category) => category.parent, {
+    nullable: true,
+  })
+  children: Category[];
+}
