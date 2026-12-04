@@ -37,7 +37,7 @@ export class Category extends BaseUuidEntity {
   @ManyToOne(() => Category, (category) => category.children, {
     nullable: true,
   })
-  @JoinColumn({ name: 'parentId' })
+  @JoinColumn({ name: 'parent_id' })
   parent: Category | null;
 
   @OneToMany(() => Category, (category) => category.parent, {
