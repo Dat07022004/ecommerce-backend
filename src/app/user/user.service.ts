@@ -1,5 +1,6 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+import { apiBadRequest } from 'src/shared/helpers/api-i18n';
 import { Repository } from 'typeorm';
 import { User } from './entities/user.entity';
 
@@ -16,7 +17,7 @@ export class UserService {
     });
 
     if (!user) {
-      throw new NotFoundException('Không tìm thấy người dùng');
+      apiBadRequest('errors.common.userNotFound');
     }
 
     return this.userRepository.update({ id: user.id }, { emailVerified: true });

@@ -1,7 +1,8 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { PinoLogger } from 'nestjs-pino';
 import { Verification } from 'src/app/auth/entities/verification.entity';
+import { apiBadRequest } from 'src/shared/helpers/api-i18n';
 import { Repository } from 'typeorm';
 import { UserService } from '../user/user.service';
 
@@ -23,13 +24,13 @@ export class AuthService {
 
     if (!record) {
       this.logger.warn({ msg: 'auth.verify.tokenNotFound', email });
-      throw new BadRequestException('Token xác thực không hợp lệ');
+      apiBadRequest('errors.auth.verificationFailed');
     }
 
     if (record.expiresAt.getTime() < Date.now()) {
       await this.verificationRepository.delete({ id: record.id });
       this.logger.warn({ msg: 'auth.verify.tokenExpired', email });
-      throw new BadRequestException('Token xác thực đã hết hạn');
+      apiBadRequest('errors.auth.tokenExpired');
     }
 
     if (record.identifier.toLowerCase() !== email.toLowerCase()) {
@@ -38,7 +39,7 @@ export class AuthService {
         tokenEmail: record.identifier,
         providedEmail: email,
       });
-      throw new BadRequestException('Email không khớp với token xác minh');
+      apiBadRequest('errors.auth.emailMismatch');
     }
 
     return {
