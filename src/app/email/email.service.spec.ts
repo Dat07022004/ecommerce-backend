@@ -1,6 +1,6 @@
 import { ConfigService } from '@nestjs/config';
 import { Test, TestingModule } from '@nestjs/testing';
-import { getLoggerToken } from 'nestjs-pino';
+import { PinoLogger } from 'nestjs-pino';
 import { EmailService } from './email.service';
 
 jest.mock('nodemailer', () => ({
@@ -18,8 +18,12 @@ describe('EmailService', () => {
         EmailService,
         { provide: ConfigService, useValue: { get: jest.fn() } },
         {
-          provide: getLoggerToken(EmailService.name),
-          useValue: { info: jest.fn(), error: jest.fn() },
+          provide: PinoLogger,
+          useValue: {
+            setContext: jest.fn(),
+            info: jest.fn(),
+            error: jest.fn(),
+          },
         },
       ],
     }).compile();

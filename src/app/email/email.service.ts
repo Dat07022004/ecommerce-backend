@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { InjectPinoLogger, PinoLogger } from 'nestjs-pino';
+import { PinoLogger } from 'nestjs-pino';
 import * as nodemailer from 'nodemailer';
 
 export interface EmailOptions {
@@ -17,9 +17,10 @@ export class EmailService {
 
   constructor(
     private configService: ConfigService,
-    @InjectPinoLogger(EmailService.name) private readonly logger: PinoLogger,
+    private readonly logger: PinoLogger,
   ) {
     this.createTransporter();
+    this.logger.setContext(EmailService.name);
   }
 
   private createTransporter() {

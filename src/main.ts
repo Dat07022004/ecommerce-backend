@@ -4,6 +4,7 @@ import { NestExpressApplication } from '@nestjs/platform-express';
 import { Logger } from 'nestjs-pino';
 import { AppModule } from './app.module';
 import { setupApp } from './bootstrap/setup-app';
+import { setupSwagger } from './bootstrap/setup-swagger';
 import { APP_CONFIG } from './config/app/app.config';
 
 async function bootstrap() {
@@ -17,10 +18,14 @@ async function bootstrap() {
   const logger = app.get(Logger);
 
   setupApp(app, logger, config);
+  setupSwagger(app);
 
   const port = appCfg.port;
   await app.listen(port);
   logger.log(`Server is running on port ${port}`);
+  logger.log(
+    `Swagger documentation available at http://localhost:${port}/docs`,
+  );
 }
 void bootstrap().catch((err) => {
   console.error('Error during bootstrap:', err);
