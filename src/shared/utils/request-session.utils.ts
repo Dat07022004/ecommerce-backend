@@ -1,9 +1,9 @@
 const MAX_COOKIE_CHUNKS = 8;
 
-const SESSION_COOKIE_NAMES = [
+export const SESSION_COOKIE_NAMES = [
   'better-auth.session_token',
   '__Secure-better-auth.session_token',
-];
+] as const;
 
 export function extractBearerToken(
   headers: Record<string, string | string[] | undefined>,
